@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-strong: var(--brand-strong);
+  --color-lavender: var(--brand-lavender);
+
+  --color-success: var(--status-success);
+  --color-warning: var(--status-warning);
+  --color-danger: var(--status-danger);
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #f8f8fb;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f3f2f8;
+  --text-primary: #14121f;
+  --text-secondary: #524e66;
+  --text-muted: #7e7a94;
+  --border-subtle: #e7e5f0;
+  --border-strong: #d4d0e3;
+
+  --brand-primary: #6d28d9;
+  --brand-hover: #5b21b6;
+  --brand-soft: #ede9fe;
+  --brand-strong: #4c1d95;
+  --brand-lavender: #c4b5fd;
+
+  --status-success: #059669;
+  --status-warning: #d97706;
+  --status-danger: #dc2626;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #09090d;
+  --bg-surface: #121218;
+  --bg-surface-elevated: #1a1924;
+  --text-primary: #f4f3f8;
+  --text-secondary: #a8a4bc;
+  --text-muted: #76728b;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --brand-primary: #8b5cf6;
+  --brand-hover: #7c3aed;
+  --brand-soft: rgba(139, 92, 246, 0.16);
+  --brand-strong: #ddd6fe;
+  --brand-lavender: #a78bfa;
+
+  --status-success: #10b981;
+  --status-warning: #f59e0b;
+  --status-danger: #f87171;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
